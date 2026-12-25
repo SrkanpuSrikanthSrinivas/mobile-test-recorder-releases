@@ -4,86 +4,207 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mobile Test Automation Recorder — Simulator, Live Phone, Appium</title>
-<meta name="description" content="Phone simulator, test automation recorder and live phone over USB in one Chrome extension. Assertions, gestures, Bug Pack, Appium export for Android and iOS.">
+<meta name="description" content="Phone simulator, test automation recorder and live phone over USB in one Chrome extension. Assertions, gestures, Bug Pack, Appium export for Android and iOS. Free, no account.">
 <link rel="icon" href="logo.png">
 <style>
-  :root{--navy:#0a1120;--teal:#14b8a6;--red:#ef4444;--green:#22c55e;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0}
-  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.6}
-  header{background:var(--navy);color:#fff;padding:56px 20px 64px}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  .brand{display:flex;align-items:center;gap:14px;font-weight:700;font-size:20px}
-  .brand img{width:48px;height:48px;border-radius:12px}
-  h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:36px 0 14px}
-  h1 .teal{color:var(--teal)}
-  .sub{font-size:19px;color:#cbd5e1;max-width:640px;margin:0 0 28px}
-  .cta{display:inline-block;background:var(--teal);color:#04211c;font-weight:700;padding:14px 26px;border-radius:12px;text-decoration:none;font-size:17px}
-  .cta.ghost{background:transparent;color:#fff;border:1px solid #334155;margin-left:10px}
-  .pills{margin:26px 0 0;display:flex;gap:10px;flex-wrap:wrap}
-  .pill{border:1.5px solid;border-radius:999px;padding:5px 14px 5px 10px;font-size:13px;font-weight:700;letter-spacing:.04em}
-  .pill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
-  section{padding:56px 0}
-  h2{font-size:30px;margin:0 0 10px}
-  .lead{color:var(--muted);max-width:680px;margin:0 0 32px;font-size:17px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .card{border:1px solid var(--line);border-radius:16px;padding:24px}
-  .card h3{margin:0 0 8px;font-size:19px}
-  .card p{margin:0;color:var(--muted)}
-  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-  .promo{width:100%;border-radius:16px;border:1px solid var(--line)}
-  .downloads a{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;text-decoration:none;color:var(--ink);font-weight:600}
-  .downloads a span{display:block;font-weight:400;color:var(--muted);font-size:14px}
-  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
-  footer a{color:var(--muted)}
+:root{--navy:#0a1120;--navy2:#111c33;--teal:#14b8a6;--teald:#0d9488;--red:#ef4444;--green:#22c55e;--blue:#38bdf8;--ink:#0b1526;--muted:#52637a;--line:#d7e0ec;--bg:#eef2f8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.65;background:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:22px 0 70px;border-bottom:4px solid var(--teal)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:10px}
+nav .links a{color:#cbd5e1;text-decoration:none;margin-left:20px;font-weight:600;font-size:15px}
+nav .links a:hover{color:#fff}
+.hero{padding-top:56px;max-width:760px}
+.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.1;margin:14px 0}
+h1 .teal{color:var(--teal)}h1 .red{color:var(--red)}
+.sub{font-size:19px;color:#cbd5e1;margin:0 0 30px}
+.cta{display:inline-block;background:var(--teald);color:#fff;font-weight:800;padding:15px 28px;border-radius:12px;text-decoration:none;font-size:17px;box-shadow:0 6px 20px rgba(13,148,136,.4)}
+.cta.ghost{background:transparent;border:1.5px solid #334155;color:#fff;box-shadow:none;margin-left:10px}
+.free{color:#94a3b8;font-size:14px;margin-top:14px}
+.pills{margin:30px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1.5px solid;border-radius:999px;padding:5px 15px 5px 11px;font-size:13px;font-weight:800;letter-spacing:.04em}
+.pill i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:-38px auto 0;position:relative}
+.stat{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:20px;box-shadow:0 10px 28px rgba(10,17,32,.12)}
+.stat b{font-size:30px;display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:64px 0}
+h2{font-size:32px;line-height:1.2;margin:0 0 12px}
+.lead{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted)}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--muted)}
+.card li{margin:4px 0}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 10px;border-radius:999px;color:#fff;margin-bottom:12px}
+.shot{width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(10,17,32,.14)}
+video{width:100%;border-radius:16px;border:1px solid var(--line);background:var(--navy)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--navy);color:#fff}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td.yes{color:var(--teald);font-weight:800}td.no{color:#94a3b8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.step{border:1px solid var(--line);border-radius:16px;padding:26px}
+.step b.num{font-size:15px;color:var(--teald);letter-spacing:.06em}
+.step h3{margin:8px 0 6px}.step p{margin:0;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+.downloads a{display:block;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px;text-decoration:none;color:var(--ink);font-weight:700}
+.downloads a span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.final{background:var(--navy);color:#fff;border-radius:20px;padding:48px;text-align:center}
+.final p{color:#cbd5e1}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.alt{background:var(--bg)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="brand"><img src="logo.png" alt=""> Mobile Test Automation Recorder</div>
-    <h1>Test automation recording.<br><span class="teal">Live phone.</span></h1>
-    <p class="sub">Record mobile tests on a real phone over USB, simulate every screen size in Chrome, and export runnable Appium, Maestro or Playwright code — all in one extension.</p>
-    <a class="cta" href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka">Add to Chrome</a>
-    <a class="cta ghost" href="#helper">Desktop helper</a>
-    <div class="pills">
-      <span class="pill" style="border-color:var(--teal)"><i style="background:var(--teal)"></i>SIMULATOR</span>
-      <span class="pill" style="border-color:var(--red)"><i style="background:var(--red)"></i>RECORDER</span>
-      <span class="pill" style="border-color:#38bdf8"><i style="background:#38bdf8"></i>APPIUM INCLUDED</span>
-      <span class="pill" style="border-color:var(--green)"><i style="background:var(--green)"></i>LIVE PHONE</span>
+    <nav>
+      <a class="brand" href="#"><img src="logo.png" alt=""> Mobile Test Automation Recorder</a>
+      <div class="links">
+        <a href="#features">Features</a><a href="#appium">Appium</a><a href="#compare">Compare</a><a href="#faq">FAQ</a><a href="#helper">Helper</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">Simulator · Test Recorder · Live Phone · Appium</div>
+      <h1>Record test automation on a <span class="red">live phone</span>. Replay it on <span class="teal">every screen size</span>.</h1>
+      <p class="sub">Other extensions only simulate a phone. This one connects your real Android or iPhone over USB, records taps, assertions and gestures as a test, simulates every device size in Chrome, and exports runnable Appium code.</p>
+      <a class="cta" href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka">Add to Chrome — free</a>
+      <a class="cta ghost" href="#demo">Watch 15s demo</a>
+      <div class="free">Free installation in seconds · No account · Works on localhost and preproduction</div>
+      <div class="pills">
+        <span class="pill" style="border-color:var(--teal)"><i style="background:var(--teal)"></i>SIMULATOR</span>
+        <span class="pill" style="border-color:var(--red)"><i style="background:var(--red)"></i>TEST RECORDER</span>
+        <span class="pill" style="border-color:var(--green)"><i style="background:var(--green)"></i>LIVE PHONE</span>
+        <span class="pill" style="border-color:var(--blue)"><i style="background:var(--blue)"></i>APPIUM INCLUDED</span>
+      </div>
     </div>
   </div>
 </header>
 
-<section>
-  <div class="wrap">
-    <img class="promo" src="promo.png" alt="Mobile Test Recorder — simulator, recorder and live phone">
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>3 in 1</b><span>simulator + recorder + live phone</span></div>
+    <div class="stat"><b>Android + iOS</b><span>real devices over USB</span></div>
+    <div class="stat"><b>5 exports</b><span>Appium ×3, Maestro, Playwright</span></div>
+    <div class="stat"><b>Local</b><span>no accounts, no device-cloud bill</span></div>
   </div>
-</section>
+</div>
 
-<section style="padding-top:0">
+<section id="features">
   <div class="wrap">
-    <h2>Three tools. One extension.</h2>
-    <p class="lead">Most tools simulate, or record, or mirror a device. Mobile Test Recorder does all three, so the test you record on a real phone is the test you replay across every screen size.</p>
+    <h2>Everything a mobile tester needs, in one panel</h2>
+    <p class="lead">Simulator-only tools show you a screen. Mobile Test Automation Recorder turns what you do on that screen into a test you can run, export and file bugs with.</p>
     <div class="grid">
-      <div class="card"><h3><span class="dot" style="background:var(--teal)"></span>Phone Simulator</h3>
-        <p>Open any website or app file at exact phone sizes and densities. Device Check runs your flow across many sizes and gives a verdict per device — layout breaks, loading filmstrip, downloadable report.</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--red)"></span>Test Recorder</h3>
-        <p>Record taps, typing, assertions (visible, text, hidden, enabled, checked, count) and gestures (long press, double tap, pinch, drag, scroll-until, pull-to-refresh) with ranked, verified locators.</p></div>
-      <div class="card"><h3><span class="dot" style="background:var(--green)"></span>Live Phone</h3>
-        <p>Connect a real Android phone over USB and drive it live from your browser. iPhone works through the free desktop helper. Emulators and simulators run through Appium.</p></div>
-      <div class="card"><h3>🐞 One-click Bug Pack</h3>
-        <p>Steps, screenshot, device, locators and runnable reproduction code in one shareable file, plus Jira/GitHub markdown on your clipboard. Typed passwords are masked.</p></div>
-      <div class="card"><h3>▶ Run &amp; export</h3>
-        <p>Replay with self-healing locators and per-step results. Export Appium (WebdriverIO, Python, Java), Maestro YAML or Playwright — or keep tests in the built-in library.</p></div>
-      <div class="card"><h3>🔒 Local by design</h3>
-        <p>Recording, inspecting and running happen on your computer. Your tests, screens and exports stay yours. No accounts, no tracking.</p></div>
+      <div class="card"><span class="tag" style="background:var(--teald)">SIMULATOR</span>
+        <h3>Every screen size, exact density</h3>
+        <p>Open any website or app file at exact phone sizes, pixel density and user agent — iPhone, Pixel, Galaxy, foldables, tablets. Media queries and breakpoints trigger like on the hardware.</p>
+        <ul><li>Device Check across many sizes in one run</li><li>Layout-break verdict per device</li><li>Loading filmstrip + downloadable report</li></ul></div>
+      <div class="card"><span class="tag" style="background:var(--red)">TEST RECORDER</span>
+        <h3>Record test automation, not video</h3>
+        <p>Every tap, typing and swipe becomes a step with a ranked, verified locator — accessibility id, resource id, xpath — picked for stability, not guesswork.</p>
+        <ul><li>Assertions: visible, text, hidden, enabled, disabled, checked, empty, count</li><li>Gestures: long press, double tap, pinch, drag, scroll-until, pull-to-refresh</li><li>Inspector: element tree, locator search, XML copy</li></ul></div>
+      <div class="card"><span class="tag" style="background:var(--green)">LIVE PHONE</span>
+        <h3>Your real phone, driven from Chrome</h3>
+        <p>Connect an Android phone over USB — no install — and drive it live. iPhone connects through the free desktop helper. Emulators and simulators run through Appium.</p>
+        <ul><li>Real device, real app, real network</li><li>Fresh app launch per recording</li><li>Multi-target runs: simulator + phones together</li></ul></div>
+      <div class="card"><span class="tag" style="background:#2563eb">BUG PACK</span>
+        <h3>One-click bug report developers love</h3>
+        <p>Steps, screenshot, device, locators and runnable reproduction code in one shareable file — plus Jira/GitHub markdown copied to your clipboard. Typed passwords are masked.</p></div>
+      <div class="card"><span class="tag" style="background:#7c3aed">RUN</span>
+        <h3>Replay with self-healing locators</h3>
+        <p>Run recorded tests in the built-in library with per-step results and run history. When a locator drifts, the healed locator is offered back into the test.</p></div>
+      <div class="card"><span class="tag" style="background:#0f172a">PRIVATE</span>
+        <h3>Local by design</h3>
+        <p>Recording, inspecting and running happen on your computer. Tests, screens and exports stay yours. No accounts, no tracking, no per-minute cloud pricing.</p></div>
     </div>
   </div>
 </section>
 
-<section id="helper" style="padding-top:0">
+<section class="alt" id="demo">
+  <div class="wrap split">
+    <div>
+      <h2>From live phone to Appium code in seconds</h2>
+      <p class="lead">Connect, record the flow once, generate the code. The same recording exports to the stack your team already runs.</p>
+      <a class="cta" href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka">Add to Chrome — free</a>
+    </div>
+    <video controls preload="metadata" poster="screenshot-2.png" src="demo.mp4"></video>
+  </div>
+</section>
+
+<section id="appium">
+  <div class="wrap split">
+    <img class="shot" src="screenshot-4.png" alt="Appium code export">
+    <div>
+      <h2>Appium included — not bolted on</h2>
+      <p class="lead">The Appium helper is part of the product: emulators and simulators run through Appium, and every recording exports to production frameworks.</p>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="card"><h3>Export targets</h3>
+          <ul><li>Appium + WebdriverIO (Mocha)</li><li>Appium Python + pytest</li><li>Appium Java + TestNG</li><li>Maestro YAML</li><li>Playwright for phone web</li></ul></div>
+        <div class="card"><h3>Also supported</h3>
+          <p>Robot Framework + AppiumLibrary, Espresso (Kotlin), XCUITest (Swift), Detox and Flutter integration_test generation paths.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>See it working</h2>
+    <p class="lead">Real screens from the extension — connect, record, assert, export, run.</p>
+    <div class="grid">
+      <img class="shot" src="screenshot-1.png" alt="Connect a device">
+      <img class="shot" src="screenshot-2.png" alt="Record on a live phone">
+      <img class="shot" src="screenshot-3.png" alt="Assertions and gestures">
+      <img class="shot" src="screenshot-5.png" alt="Run and Bug Pack">
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>Simulator-only tools vs Mobile Test Automation Recorder</h2>
+    <p class="lead">A simulator shows you the screen. A test automation recorder gives you the test.</p>
+    <table>
+      <tr><th>Capability</th><th>Mobile Test Automation Recorder</th><th>Simulator-only extensions</th><th>DevTools responsive mode</th></tr>
+      <tr><td>Phone simulator, every screen size</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Partial</td></tr>
+      <tr><td>Live real phone over USB</td><td class="yes">Android + iOS</td><td class="no">Cloud minutes, paid</td><td class="no">No</td></tr>
+      <tr><td>Record test steps with locators</td><td class="yes">Yes</td><td class="no">Video only</td><td class="no">No</td></tr>
+      <tr><td>Assertions &amp; gestures</td><td class="yes">Built in</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td>Appium code export</td><td class="yes">3 stacks + Maestro</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td>Replay tests, self-healing locators</td><td class="yes">Yes</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td>One-click Bug Pack</td><td class="yes">Yes</td><td class="no">Screenshot only</td><td class="no">Raw capture</td></tr>
+      <tr><td>Price</td><td class="yes">Free</td><td>Freemium</td><td>Free</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Three steps, about a minute, no account to create.</p>
+    <div class="steps">
+      <div class="step"><b class="num">01</b><h3>Install the extension</h3><p>From the Chrome Web Store, free. Android over USB needs nothing else; iPhone and emulators use the free desktop helper below.</p></div>
+      <div class="step"><b class="num">02</b><h3>Connect or simulate</h3><p>Plug in a real phone, pick an emulator, or choose a simulated phone at exact size and density — production, preproduction or localhost.</p></div>
+      <div class="step"><b class="num">03</b><h3>Record, run, export</h3><p>Record the flow with assertions and gestures, replay it across devices, export Appium code, or download a Bug Pack for the defect you found.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="helper">
   <div class="wrap">
     <h2>Desktop helper</h2>
-    <p class="lead">Android over USB needs no install. For iPhone and emulators, install the free helper for your computer:</p>
+    <p class="lead">Android over USB needs no install. For iPhone, emulators and running scripts, install the free helper for your computer:</p>
     <div class="downloads">
       <a href="https://github.com/SrkanpuSrikanthSrinivas/mobile-test-recorder-releases/releases/latest/download/MobileStudHelper-mac-arm64.pkg">Download for Mac (Apple Silicon)<span>MobileStudHelper-mac-arm64.pkg</span></a>
       <a href="https://github.com/SrkanpuSrikanthSrinivas/mobile-test-recorder-releases/releases/latest/download/MobileStudHelper-mac-x64.pkg">Download for Mac (Intel)<span>MobileStudHelper-mac-x64.pkg</span></a>
@@ -92,9 +213,32 @@
   </div>
 </section>
 
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">Straight answers, including the limits.</p>
+    <details><summary>Is this a screen recorder?</summary><p>No. It records test automation: taps, typing, assertions and gestures become steps with locators that replay and export to Appium, Maestro or Playwright code.</p></details>
+    <details><summary>Does the simulator replace a real phone?</summary><p>No — it precedes it. Simulate every size daily, then validate on your real Android or iPhone over USB in the same extension. No cloud device minutes.</p></details>
+    <details><summary>What does "Appium included" mean?</summary><p>Emulators and simulators run through the included Appium helper, and recordings export to Appium stacks (WebdriverIO, Python, Java) plus Maestro and Playwright.</p></details>
+    <details><summary>Which browsers?</summary><p>Chrome and Chromium-based browsers. Installation takes seconds and needs no account.</p></details>
+    <details><summary>Does it work on localhost and preproduction?</summary><p>Yes. The simulator applies to the page you open — production, staging or a local server — with any framework.</p></details>
+    <details><summary>Where does my data go?</summary><p>Nowhere. Recording, inspecting and running are local; exports and Bug Packs are files you choose to share. See the privacy policy.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Simulator. Recorder. Live phone. Appium.</h2>
+      <p>One free extension instead of four tools — and no device-cloud bill.</p>
+      <a class="cta" href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka">Add to Chrome — free</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    Mobile Test Recorder for Android and iOS ·
+    Mobile Test Automation Recorder — Simulator, Live Phone, Appium ·
     <a href="privacy-policy.html">Privacy policy</a> ·
     <a href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka/support">Support</a> ·
     <a href="https://chromewebstore.google.com/detail/jngkegodjfpeidjdiicpopdbadilehka/reviews/my-review">Write a review</a>
